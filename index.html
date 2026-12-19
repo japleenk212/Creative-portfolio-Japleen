@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#0d0d0d;--paper:#f4f0e8;--red:#d63a1f;--red-light:#f5ddd8;--yellow:#f0c419;--green:#1a7a4a;--muted:#4a4540;--border:rgba(13,13,13,0.1);--border-strong:rgba(13,13,13,0.25)}
+:root{--ink:#171016;--paper:#FFF4F2;--red:#F00078;--red-light:#FFE0EA;--yellow:#F00078;--green:#1a7a4a;--muted:#55434D;--border:rgba(13,13,13,0.1);--border-strong:rgba(13,13,13,0.25)}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:'Figtree', sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden;cursor:default}
 .reveal{opacity:1;transform:none;transition:none}
@@ -325,6 +325,30 @@ footer{flex-direction:initial;text-align:initial;gap:initial}
 .billboard-visual{width:100%;max-width:380px;height:auto;min-height:0;aspect-ratio:1/1;border:0}
 .email-hero-img{height:auto;min-height:0;max-height:none;aspect-ratio:1734/907}
 @media(min-width:769px){.billboard-visual{width:380px;flex-shrink:0}}
+
+/* HERO PHOTO COLLAGE */
+.hero-intro{display:grid;grid-template-columns:1fr;gap:0.4rem;align-items:center}
+.hero-photo-stack{position:relative;width:min(100%,390px);height:300px;margin:0 auto 1.5rem}
+.hero-photo{position:absolute;margin:0;padding:8px 8px 30px;background:#fff;box-shadow:0 12px 34px rgba(74,20,48,.16);border:1px solid rgba(240,0,120,.14);width:59%;height:235px}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-photo figcaption{position:absolute;left:8px;right:8px;bottom:7px;font-family:'Instrument Serif',serif;font-size:13px;line-height:1.1;color:#55434D;text-align:center}
+.hero-photo-one{left:3%;top:14px;transform:rotate(-7deg);z-index:2}
+.hero-photo-two{right:3%;top:43px;transform:rotate(7deg);z-index:1}
+.hero-photo-sticker{position:absolute;z-index:3;right:0;bottom:0;background:var(--red);color:#fff;padding:.55rem .8rem;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;transform:rotate(-5deg);box-shadow:0 5px 14px rgba(240,0,120,.18)}
+@media(min-width:481px){
+  .hero-photo-stack{height:350px;width:min(100%,430px)}
+  .hero-photo{height:270px;width:58%;padding:9px 9px 33px}
+  .hero-photo figcaption{font-size:14px;bottom:8px}
+}
+@media(min-width:769px){
+  .hero-intro{grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:2rem}
+  .hero-headline{margin-bottom:1.5rem}
+  .hero-photo-stack{height:370px;width:100%;max-width:430px;margin:0 0 2rem auto}
+  .hero-photo{height:285px}
+  .hero-photo-one{left:0;top:15px}
+  .hero-photo-two{right:0;top:55px}
+}
+
 </style>
 </head>
 <body>
@@ -346,9 +370,22 @@ footer{flex-direction:initial;text-align:initial;gap:initial}
 <section id="hero">
   <div class="hero-index">Brand &amp; Social Creative · Delhi · 2026</div>
 
-  <h1 class="hero-headline">
-    I Think About<br>Why People<br>Stop<br><span class="italic-word">Scrolling.</span>
-  </h1>
+  <div class="hero-intro">
+    <h1 class="hero-headline">
+      I Think About<br>Why People<br>Stop<br><span class="italic-word">Scrolling.</span>
+    </h1>
+    <div class="hero-photo-stack" aria-label="Photos of Japleen at an event and outdoors">
+      <figure class="hero-photo hero-photo-one">
+        <img src="images/Japleen%20anchoring%202.jpeg" alt="Japleen speaking at a microphone during an event" fetchpriority="high">
+        <figcaption>On the mic, making things happen.</figcaption>
+      </figure>
+      <figure class="hero-photo hero-photo-two">
+        <img src="images/Japleen%20fest.jpeg" alt="Japleen outdoors at a college fest" loading="eager">
+        <figcaption>Usually where the people are.</figcaption>
+      </figure>
+      <span class="hero-photo-sticker">A little bit of everything ✳</span>
+    </div>
+  </div>
 
   <div class="hero-bottom">
     <div class="hero-bio">
@@ -419,24 +456,6 @@ footer{flex-direction:initial;text-align:initial;gap:initial}
     </div>
   </div>
   <p class="district-footnote reveal">The hotlist feature was brand new when I joined, and I write the weekly “What’s Hot This Week” copy for the app. Views and saves as shown in the District app at the time of the screenshots.</p>
-
-  <div class="campaign-grid reveal">
-    <div class="campaign-card">
-      <div class="cc-label">Start with the person</div>
-      <div class="cc-copy">Every hotlist opens with who it's for, not where it is.</div>
-      <div class="cc-note">A Scorpio in their birthday month. Someone with goals before January. Someone new in the city. The spots come second, so the list reads like it was made for you.</div>
-    </div>
-    <div class="campaign-card">
-      <div class="cc-label">Use their words</div>
-      <div class="cc-copy">"Winter arc." "Lock in." "Build your tribe."</div>
-      <div class="cc-note">The copy sounds like the caption the reader would write themselves. That's what makes a list feel worth saving.</div>
-    </div>
-    <div class="campaign-card">
-      <div class="cc-label">Give the list a point of view</div>
-      <div class="cc-copy">"Spots with depth, drama and a hint of secrecy."</div>
-      <div class="cc-note">116 places is a lot of pins. One line of point of view turns a pile of pins into a list that feels chosen.</div>
-    </div>
-  </div>
 
   <div class="district-label reveal">District blog · long-form</div>
   <div class="writing-grid district-blog-grid">
@@ -738,10 +757,10 @@ Consistent posting, event coverage, and clear communication made outreach easier
 <!-- WRITING -->
 <section id="writing">
   <div class="section-tag reveal">Selected Long-Form</div>
-  <div class="work-title reveal reveal-delay-1" style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2rem,3.5vw,3.5rem);font-weight:800;letter-spacing:-0.02em;line-height:1.05;margin-bottom:0.75rem;">The Blogs.<br><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--red);">Yes, I can write those too.</span></div>
+  <div class="work-title reveal reveal-delay-1" style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2rem,3.5vw,3.5rem);font-weight:800;letter-spacing:-0.02em;line-height:1.05;margin-bottom:0.75rem;">Blogs from<br><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--red);">Cube.</span></div>
   <p class="reveal reveal-delay-2" style="font-size:16px;color:var(--muted);max-width:44ch;line-height:1.75;margin-top:1rem;margin-bottom:0;">SEO-optimised long-form work from a content internship. Four niches, one consistent standard: readable first, searchable second.</p>
 
-  <div class="district-label reveal" style="margin-top:2.5rem">Cube &middot; content writing intern &middot; Feb 2025 to present</div>
+  <div class="district-label reveal" style="margin-top:2.5rem">Cube &middot; content writing intern &middot; Feb 2025 to June 2026</div>
   <div class="district-stats reveal" style="margin-bottom:2.5rem">
     <div class="ds-block"><div class="ds-num">6</div><div class="ds-label"><strong>Pieces on Google page 1</strong>Within 60 days of publishing</div></div>
     <div class="ds-block"><div class="ds-num">22%</div><div class="ds-label"><strong>Longer organic sessions</strong>Average, from structure, internal links and headlines</div></div>
